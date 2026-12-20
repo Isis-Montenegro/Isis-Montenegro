@@ -125,6 +125,42 @@
             max-width: 100%;
             display: block;
             margin: 0 auto 20px auto;
+
+                    /* BOTONES MODERNOS PARA LA CAJA DE HERRAMIENTAS */
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-decoration: none;
+            color: #FFFFFF;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tool-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Colores oficiales de cada tecnología */
+        .btn-python { background-color: #3776AB; }
+        .btn-js     { background-color: #F7DF1E; color: #1A1A1A; }
+        .btn-cpp    { background-color: #00599C; }
+        .btn-unity  { background-color: #1A1A1A; }
+        .btn-fusion { background-color: #0696D7; }
+
         }
     </style>
 </head>
@@ -154,15 +190,14 @@
         <!-- TARJETA 3: HERRAMIENTAS -->
         <div class="card section badges">
             <h3>Mi Caja de Herramientas</h3>
-            <div>
-                <a href="https://isismontenegro.com/cpp.html"><img src="https://img.shields.io/badge/-C++%20%26%20Arduino-00599C?style=for-the-badge&logo=arduino&logoColor=white" alt="C++ y Arduino"></a>
-                <a href="https://isismontenegro.com/fusion360.html"><img src="https://img.shields.io/badge/-Fusion%20360-0696D7?style=for-the-badge&logo=autodesk&logoColor=white" alt="Fusion 360"></a>
-            </div>
-            <div style="margin-top: 10px;">
-                <a href="https://isismontenegro.com/python.html"><img src="https://img.shields.io/badge/-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
-                <a href="https://isismontenegro.com/javascript.html"><img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"></a>
-                <a href="https://isismontenegro.com/unity.html"><img src="https://img.shields.io/badge/-Unity-000000?style=for-the-badge&logo=unity&logoColor=white" alt="Unity"></a>
-            </div>
+                <div class="tools-grid">
+                    <a href="https://isismontenegro.com/python.html" class="tool-btn btn-python">🐍 Python</a>
+                    <a href="https://isismontenegro.com/javascript.html" class="tool-btn btn-js">🟨 JavaScript</a>
+                    <a href="https://isismontenegro.com/cpp.html" class="tool-btn btn-cpp">🟦 C++ & Arduino</a>
+                    <a href="https://isismontenegro.com/unity.html" class="tool-btn btn-unity">🎮 Unity (C#)</a>
+                    <a href="https://isismontenegro.com/fusion360.html" class="tool-btn btn-fusion">📐 Fusion 360</a>
+                </div>
+
         </div>
 
         <!-- TARJETA 4: PROYECTOS -->
