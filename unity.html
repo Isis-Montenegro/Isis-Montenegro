@@ -5,117 +5,163 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyectos Unity | Isis Montenegro</title>
     <style>
-        /* Fondo crema vintage y texto oscuro */
-        body { 
-            font-family: 'Georgia', 'Segoe UI', Tahoma, serif; 
-            background-color: #f4efe6; /* Color crema */
-            color: #3e2723; /* Color café oscuro */
-            padding: 40px; 
-            max-width: 800px; 
-            margin: 0 auto; 
-        }
-        
-        /* Títulos en color vino */
-        h1 { 
-            color: #722F37; /* Color vino */
-            text-align: center; 
-        } 
-        
-        p.subtitulo { 
-            text-align: center; 
-            margin-bottom: 30px; 
-            font-style: italic;
-            color: #5d4037; 
+        /* FONDO BEIGE/CREMA ELEGANTE */
+        body {
+            background-color: #F5F0E6;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 0;
+            color: #333333;
         }
 
-        /* Estilo del menú desplegable con bordes retro */
-        details { 
-            background: #fdfbf7; 
-            border: 2px solid #5d4037; /* Borde café */
-            border-radius: 12px; 
-            margin-bottom: 15px; 
-            padding: 10px; 
-            transition: all 0.3s ease; 
-            box-shadow: 3px 3px 0px #5d4037; /* Sombra sólida estilo retro */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
         }
-        
-        summary { 
-            font-size: 1.2em; 
-            font-weight: bold; 
-            cursor: pointer; 
-            color: #722F37; /* Texto color vino */
-            padding: 10px; 
-            outline: none; 
-            list-style: none; 
-            font-family: 'Georgia', serif;
-        }
-        
-        summary::-webkit-details-marker { display: none; }
-        summary::before { 
-            content: "▶ "; 
-            font-size: 0.8em; 
-            display: inline-block; 
-            transition: transform 0.2s; 
-            color: #5d4037;
-        }
-        details[open] summary::before { transform: rotate(90deg); }
 
-        /* Contenido interno */
-        .content { 
-            padding: 15px; 
-            border-top: 2px dashed #a1887f; /* Separador sutil */
-            margin-top: 10px; 
-            line-height: 1.6; 
-            color: #4e342e;
+        /* DISEÑO DE TARJETAS TIPO LINKEDIN */
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            overflow: hidden;
+            padding: 25px;
         }
-        
-        /* Galería de imágenes (Grid) con bordes a juego */
-        .gallery { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 15px; 
-            margin-top: 15px; 
+
+        .header-card {
+            text-align: center;
+            border-bottom: 4px solid #1A1A1A; /* Negro oficial de Unity */
         }
-        
-        .gallery img { 
-            width: 100%; 
-            border-radius: 8px; 
-            border: 2px solid #5d4037; 
+
+        .header-card h1 {
+            margin: 0 0 10px 0;
+            color: #1A1A1A;
         }
-        
-        /* Botón de regreso estilo retro */
-        a.btn { 
-            display: inline-block; 
-            margin-top: 30px; 
-            padding: 12px 24px; 
-            background: #722F37; /* Fondo vino */
-            color: #fdfbf7; /* Texto crema */
-            text-decoration: none; 
-            border-radius: 25px; 
-            font-weight: bold; 
-            border: 2px solid #5d4037; 
-            box-shadow: 2px 2px 0px #5d4037;
-            transition: all 0.2s ease; 
+
+        .header-card p {
+            color: #666666;
+            margin: 0;
+            font-size: 1.1em;
         }
-        
-        a.btn:hover { 
-            background: #5a242c; 
-            transform: translate(-1px, -1px);
-            box-shadow: 3px 3px 0px #5d4037;
+
+        h3 {
+            margin-top: 0;
+            font-size: 22px;
+            color: #1A1A1A;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p.desc {
+            line-height: 1.6;
+            margin: 0 0 20px 0;
+            color: #444444;
+            font-size: 1.05em;
+        }
+
+        /* GALERÍA DE CAPTURAS (2 COLUMNAS) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            cursor: zoom-in;
+            transition: transform 0.2s ease;
+            border: 1px solid #EBEBEB;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        /* BOTÓN DE VOLVER */
+        .btn-back {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0 auto;
+            padding: 12px 24px;
+            background-color: #1A1A1A;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #333333;
+        }
+
+        /* --- ESTILOS DEL VISOR DE IMÁGENES (MODAL) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            animation: zoomModal 0.3s ease;
+        }
+
+        @keyframes zoomModal {
+            from {transform: scale(0.9); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #cccccc;
         }
     </style>
 </head>
 <body>
 
-    <h1>🎮 Mis Proyectos en Unity (C#)</h1>
-    <p class="subtitulo">Haz clic en cada título para explorar los entornos y mecánicas.</p>
+    <div class="container">
+        
+        <div class="card header-card">
+            <h1>🎮 Mis Proyectos en Unity (C#)</h1>
+            <p>Desarrollo de videojuegos, diseño de entornos interactivos y programación de mecánicas en C#.</p>
+        </div>
 
-    <!-- PROYECTO ECHO -->
-    <details>
-        <summary>👻 Project Echo </summary>
-        <div class="content">
-            <p>Videojuego de terror desarrollado en Unity. El proyecto destaca por su diseño de niveles *low-poly*, gestión avanzada de iluminación para crear tensión atmosférica, y mecánicas de exploración en entornos abiertos e interiores detallados.</p>
-            
+        <!-- PROYECTO ECHO -->
+        <div class="card">
+            <h3>👻 1. Project Echo</h3>
+            <p class="desc">Videojuego de terror desarrollado en Unity. El proyecto destaca por su diseño de niveles <em>low-poly</em>, gestión avanzada de iluminación para crear tensión atmosférica, y mecánicas de exploración en entornos abiertos e interiores detallados.</p>
             <div class="gallery">
                 <img src="echo1.jpeg" alt="Entorno del bosque oscuro">
                 <img src="echo2.jpeg" alt="Interior con candelabro">
@@ -123,41 +169,66 @@
                 <img src="echo4.jpeg" alt="Diseño de criatura enemiga">
             </div>
         </div>
-    </details>
 
-    <!-- PROYECTO SHOOTER -->
-    <details>
-        <summary>🔫 Proyecto Shooter en Primera Persona</summary>
-        <div class="content">
-            <p>Prototipo enfocado en mecánicas de disparo, físicas de proyectiles, y controladores de personaje utilizando scripts en C#.</p>
-            
+        <!-- PROYECTO SHOOTER -->
+        <div class="card">
+            <h3>🔫 2. Proyecto Shooter en Primera Persona</h3>
+            <p class="desc">Prototipo enfocado en mecánicas de disparo, físicas de proyectiles y controladores de personaje utilizando scripts en C#.</p>
             <div class="gallery">
-                <!-- Reemplaza estos nombres con los de tus imágenes del shooter -->
                 <img src="shooter1.jpeg" alt="Mecánica de disparo">
                 <img src="shooter2.jpeg" alt="Entorno del shooter">
                 <img src="shooter3.jpeg" alt="Entorno del shooter">
                 <img src="shooter4.jpeg" alt="Entorno del shooter">
             </div>
         </div>
-    </details>
 
-    <!-- PROYECTO RUNNER -->
-    <details>
-        <summary>🏃 Runner</summary>
-        <div class="content">
-            <p>Juego de velocidad enfocado en la generación procedural de obstáculos, sistemas de colisión y gestión de puntuación dinámica.</p>
-            
+        <!-- PROYECTO RUNNER -->
+        <div class="card">
+            <h3>🏃 3. Runner</h3>
+            <p class="desc">Juego de velocidad enfocado en la generación procedural de obstáculos, sistemas de colisión y gestión de puntuación dinámica.</p>
             <div class="gallery">
-                <!-- Reemplaza estos nombres con los de tus imágenes del runner -->
                 <img src="runner1.jpeg" alt="Personaje corriendo">
                 <img src="runner2.jpeg" alt="Obstáculos del nivel">
                 <img src="runner3.jpeg" alt="Obstáculos del nivel">
                 <img src="runner4.jpeg" alt="Obstáculos del nivel">
             </div>
         </div>
-    </details>
 
-    <center><a href="https://isismontenegro.com" class="btn">⬅ Volver al Portafolio</a></center>
+        <a href="https://isismontenegro.com" class="btn-back">⬅ Volver al Portafolio</a>
+
+    </div>
+
+    <!-- VISOR DE IMÁGENES (MODAL) -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="expandedImg">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var modal = document.getElementById("imageModal");
+            var modalImg = document.getElementById("expandedImg");
+            var span = document.querySelector(".close");
+            var imgs = document.querySelectorAll(".gallery img");
+
+            imgs.forEach(function(img) {
+                img.addEventListener('click', function() {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                });
+            });
+
+            span.addEventListener('click', function() {
+                modal.style.display = "none";
+            });
+
+            window.addEventListener('click', function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
